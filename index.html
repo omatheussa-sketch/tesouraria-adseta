@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tesouraria">
+<meta name="theme-color" content="#1b5e20">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Tesouraria — AD Seta Marabá</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #1b5e20;
+  --verde2: #2e7d32;
+  --verde-light: #e8f5e9;
+  --verde-mid: #c8e6c9;
+  --ouro: #f9a825;
+  --ouro2: #f57f17;
+  --branco: #ffffff;
+  --cinza1: #f5f5f5;
+  --cinza2: #eeeeee;
+  --cinza3: #bdbdbd;
+  --texto: #1a1a1a;
+  --muted: #616161;
+  --erro: #c62828;
+  --border: #ddd;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: #f0f4f0;
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.app-header {
+  background: linear-gradient(135deg, var(--verde) 0%, var(--verde2) 100%);
+  color: white;
+  padding: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.logo-circle {
+  width: 48px; height: 48px;
+  background: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.header-titles h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+.header-titles p {
+  font-size: 12px;
+  opacity: 0.8;
+  font-weight: 300;
+  margin-top: 2px;
+}
+.header-info {
+  margin-left: auto;
+  text-align: right;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.header-info strong { display: block; font-size: 14px; }
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: rgba(0,0,0,0.2);
+}
+.tab {
+  flex: 1;
+  padding: 11px 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: rgba(255,255,255,0.7);
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  user-select: none;
+}
+.tab:hover { color: white; background: rgba(255,255,255,0.08); }
+.tab.active { color: var(--ouro); border-bottom-color: var(--ouro); background: rgba(0,0,0,0.15); }
+
+/* MAIN */
+.app-body {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* PANELS */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* SECTION CARD */
+.card {
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.card-header {
+  background: var(--verde);
+  color: white;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-body { padding: 20px 18px; }
+
+/* FORM FIELDS */
+.field-row {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.field-row.cols2 { grid-template-columns: 1fr 1fr; }
+.field-row.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+.field-row.cols4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.field input, .field select {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--cinza1);
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--verde2);
+  background: white;
+}
+.field input.total-calc {
+  background: var(--verde-light);
+  border-color: var(--verde-mid);
+  font-weight: 700;
+  color: var(--verde);
+}
+.field input.distribuicao-calc {
+  background: #fff8e1;
+  border-color: #ffe082;
+  font-weight: 700;
+  color: var(--ouro2);
+}
+
+/* TABLE */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  background: var(--verde);
+  color: white;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.data-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--cinza2);
+  vertical-align: middle;
+}
+.data-table tr:nth-child(even) td { background: var(--cinza1); }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table input {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  width: 100%;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.data-table input:focus {
+  border-color: var(--verde2);
+  background: white;
+}
+.data-table input.money { text-align: right; }
+.data-table .total-row td {
+  background: var(--verde-light) !important;
+  font-weight: 700;
+  color: var(--verde);
+  border-top: 2px solid var(--verde-mid);
+}
+
+/* DESPESAS GRID */
+.desp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.desp-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--cinza2);
+  border-right: 1px solid var(--cinza2);
+}
+.desp-item:nth-child(even) { border-right: none; }
+.desp-item:nth-last-child(-n+2) { border-bottom: none; }
+.desp-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  flex: 1;
+  white-space: nowrap;
+}
+.desp-item input {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  width: 110px;
+  padding: 5px 7px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  text-align: right;
+  background: var(--cinza1);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.desp-item input:focus { border-color: var(--verde2); background: white; }
+.desp-total-row {
+  grid-column: 1 / -1;
+  background: #ffebee;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--erro);
+  border-top: 2px solid #ef9a9a;
+}
+
+/* FECHAMENTO ROWS */
+.fechamento-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cinza2);
+  font-size: 14px;
+}
+.fechamento-row:last-child { border-bottom: none; }
+.fechamento-row .fl-label { font-weight: 600; }
+.fechamento-row .fl-value {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--verde);
+  min-width: 160px;
+  text-align: right;
+}
+.fechamento-row.saldo .fl-value { color: var(--verde2); font-size: 18px; }
+.fechamento-row.saida .fl-value { color: var(--erro); }
+
+/* DISTRIBUIÇÃO */
+.dist-section { margin-top: 4px; }
+.dist-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px;
+  margin: 12px 0 8px;
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.dist-title.verde { color: var(--verde); }
+.dist-title.ouro { color: var(--ouro2); }
+
+/* BOTÕES */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 3px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-primary { background: var(--verde); color: white; }
+.btn-primary:hover { background: #145214; }
+.btn-secondary { background: var(--cinza2); color: var(--texto); }
+.btn-secondary:hover { background: var(--cinza3); }
+.btn-ouro { background: var(--ouro); color: var(--texto); }
+.btn-ouro:hover { background: var(--ouro2); color: white; }
+.btn-danger { background: #ffebee; color: var(--erro); border: 1px solid #ef9a9a; }
+.btn-danger:hover { background: var(--erro); color: white; }
+
+/* RASCUNHOS */
+.rascunhos-list { display: flex; flex-direction: column; gap: 8px; }
+.rascunho-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--cinza1);
+  transition: background 0.15s;
+}
+.rascunho-item:hover { background: var(--verde-light); }
+.rascunho-info { flex: 1; }
+.rascunho-titulo { font-weight: 700; font-size: 14px; }
+.rascunho-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.rascunho-actions { display: flex; gap: 6px; }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--verde);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ADICIONAR DÍZIMO */
+.add-row-btn {
+  margin-top: 8px;
+  font-size: 12px;
+  padding: 6px 14px;
+  background: var(--verde-light);
+  color: var(--verde);
+  border: 1px dashed var(--verde-mid);
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.add-row-btn:hover { background: var(--verde); color: white; border-style: solid; }
+
+.remove-row {
+  background: none;
+  border: none;
+  color: var(--cinza3);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.remove-row:hover { color: var(--erro); }
+
+/* SEMANAS NAV */
+.semanas-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.semana-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+.semana-btn.active { background: var(--verde); color: white; border-color: var(--verde); }
+.semana-btn:hover:not(.active) { border-color: var(--verde2); color: var(--verde2); }
+
+@media (max-width: 580px) {
+  .field-row.cols2, .field-row.cols3, .field-row.cols4 { grid-template-columns: 1fr; }
+  .desp-grid { grid-template-columns: 1fr; }
+  .desp-item { border-right: none !important; }
+  .desp-item:nth-last-child(2) { border-bottom: 1px solid var(--cinza2) !important; }
+  .header-top { flex-wrap: wrap; }
+  .header-info { margin-left: 0; text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="header-top">
+    <div class="logo-circle">✝</div>
+    <div class="header-titles">
+      <h1>Igreja Evangélica Assembléia de Deus<br>Ministério Seta — Marabá/PA</h1>
+      <p>Sistema de Tesouraria da Congregação</p>
+    </div>
+    <div class="header-info">
+      <strong id="headerCong">—</strong>
+      <span id="headerMes">—</span>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('semanal')">📋 Relatório Semanal</div>
+    <div class="tab" onclick="showTab('fechamento')">📊 Fechamento RFG</div>
+    <div class="tab" onclick="showTab('folha')">📄 Folha Rosto</div>
+    <div class="tab" onclick="showTab('rascunhos')">💾 Rascunhos</div>
+  </div>
+</div>
+
+<div class="app-body">
+
+<!-- ==================== ABA SEMANAL ==================== -->
+<div class="panel active" id="panel-semanal">
+
+  <div class="card">
+    <div class="card-header">⚙ Dados da Congregação</div>
+    <div class="card-body">
+      <div class="field-row cols3">
+        <div class="field">
+          <label>Congregação</label>
+          <input type="text" id="cong_nome" placeholder="Nome da congregação" oninput="syncHeader()">
+        </div>
+        <div class="field">
+          <label>Mês</label>
+          <select id="cong_mes" onchange="syncHeader()">
+            <option value="">— Selecione —</option>
+            <option>Janeiro</option><option>Fevereiro</option><option>Março</option>
+            <option>Abril</option><option>Maio</option><option>Junho</option>
+            <option>Julho</option><option>Agosto</option><option>Setembro</option>
+            <option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ano</label>
+          <input type="number" id="cong_ano" value="2025" min="2020" max="2099" oninput="syncHeader()">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEMANAS NAV -->
+  <div class="semanas-nav" id="semanasNav"></div>
+
+  <!-- CARD SEMANA ATUAL -->
+  <div id="semanaCard"></div>
+
+  <!-- RESUMO MENSAL SEMANAL -->
+  <div class="card">
+    <div class="card-header">📈 Resumo Mensal — Todas as Semanas</div>
+    <div class="card-body">
+      <div class="field-row cols3">
+        <div class="field">
+          <label>Total Ofertas (mês)</label>
+          <input type="text" id="resumo_ofertas" class="total-calc" readonly>
+        </div>
+        <div class="field">
+          <label>Total Dízimos (mês)</label>
+          <input type="text" id="resumo_dizimos" class="total-calc" readonly>
+        </div>
+        <div class="field">
+          <label>Total Geral (mês)</label>
+          <input type="text" id="resumo_total" class="total-calc" readonly>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="salvarRascunho('semanal')">💾 Salvar Rascunho</button>
+    <button class="btn btn-secondary" onclick="addSemana()">➕ Nova Semana</button>
+    <button class="btn btn-danger" onclick="limparSemanal()">🗑 Limpar</button>
+  </div>
+</div>
+
+<!-- ==================== ABA FECHAMENTO ==================== -->
+<div class="panel" id="panel-fechamento">
+
+  <div class="card">
+    <div class="card-header">📥 Entradas (Receitas)</div>
+    <div class="card-body">
+      <div class="field-row cols3">
+        <div class="field">
+          <label>Dízimos</label>
+          <input type="number" id="fech_dizimos" min="0" step="0.01" placeholder="0,00" oninput="calcFechamento()">
+        </div>
+        <div class="field">
+          <label>Ofertas</label>
+          <input type="number" id="fech_ofertas" min="0" step="0.01" placeholder="0,00" oninput="calcFechamento()">
+        </div>
+        <div class="field">
+          <label>Total Entrada do Mês</label>
+          <input type="text" id="fech_total_entrada" class="total-calc" readonly>
+        </div>
+      </div>
+      <button class="btn btn-secondary" style="font-size:11px;padding:6px 12px" onclick="importarDoSemanal()">⬆ Importar totais do Relatório Semanal</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📤 Saídas (Despesas)</div>
+    <div class="card-body">
+      <div class="desp-grid" id="despGrid">
+        <div class="desp-item"><span class="desp-label">Aluguel</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="aluguel" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Equip. Som</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="equip_som" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">CELPA/Luz</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="celpa" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Fretes e Transp.</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="fretes" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">COSANPA/Água</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="cosanpa" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Eventos</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="eventos" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Telefone</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="telefone" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Assist. Social</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="assis_social" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Mat. Expediente</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="mat_exp" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Ajuda Mission.</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="ajuda_miss" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Mat. Limpeza</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="mat_limp" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Bens Móveis</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="bens_moveis" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Mat. Elétrico</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="mat_elet" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Serv. Prestados</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="serv_prest" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Mat. Const. Ref.</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="mat_const" oninput="calcFechamento()"></div>
+        <div class="desp-item"><span class="desp-label">Outros</span><input type="number" min="0" step="0.01" placeholder="0,00" data-desp="outros" oninput="calcFechamento()"></div>
+        <div class="desp-total-row">
+          <span>TOTAL DAS SAÍDAS</span>
+          <span id="fech_total_saidas">R$ 0,00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">✅ Fechamento</div>
+    <div class="card-body">
+      <div class="fechamento-row">
+        <span class="fl-label">Entradas do Mês</span>
+        <span class="fl-value" id="fech_fl_entrada">R$ 0,00</span>
+      </div>
+      <div class="fechamento-row saida">
+        <span class="fl-label">Saídas do Mês</span>
+        <span class="fl-value" id="fech_fl_saida">R$ 0,00</span>
+      </div>
+      <div class="fechamento-row saldo">
+        <span class="fl-label">💰 Saldo Recolhido à Tesouraria</span>
+        <span class="fl-value" id="fech_saldo">R$ 0,00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="salvarRascunho('fechamento')">💾 Salvar Rascunho</button>
+    <button class="btn btn-ouro" onclick="transferirParaFolha()">➡ Transferir para Folha Rosto</button>
+    <button class="btn btn-danger" onclick="limparFechamento()">🗑 Limpar</button>
+  </div>
+</div>
+
+<!-- ==================== ABA FOLHA ROSTO ==================== -->
+<div class="panel" id="panel-folha">
+
+  <div class="card">
+    <div class="card-header">📄 Folha Rosto — Resumo do Mês</div>
+    <div class="card-body">
+      <div class="field-row cols3" style="margin-bottom:16px">
+        <div class="field">
+          <label>Entrada do Mês</label>
+          <input type="number" id="fr_entrada" min="0" step="0.01" placeholder="0,00" oninput="calcFolha()">
+        </div>
+        <div class="field">
+          <label>Saída do Mês</label>
+          <input type="number" id="fr_saida" min="0" step="0.01" placeholder="0,00" oninput="calcFolha()">
+        </div>
+        <div class="field">
+          <label>Total Saldo Recolhido</label>
+          <input type="text" id="fr_saldo" class="total-calc" readonly>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">⚖ Quadro de Distribuição de Oferta Missionária</div>
+    <div class="card-body">
+      <div class="field-row" style="grid-template-columns:1fr">
+        <div class="field">
+          <label>Saldo Líquido do Mês (base para distribuição)</label>
+          <input type="number" id="fr_saldo_liq" min="0" step="0.01" placeholder="0,00" oninput="calcDistribuicao()">
+        </div>
+      </div>
+
+      <div class="dist-title verde">Templo Central</div>
+      <div class="field-row cols3">
+        <div class="field">
+          <label>55% Templo Central</label>
+          <input type="text" id="fr_55" class="distribuicao-calc" readonly>
+        </div>
+        <div class="field">
+          <label>10% Díz/Díz + Dirigente</label>
+          <input type="text" id="fr_10tc" class="distribuicao-calc" readonly>
+        </div>
+        <div class="field">
+          <label>Recolhido p/ Templo Central</label>
+          <input type="text" id="fr_total_tc" class="total-calc" readonly>
+        </div>
+      </div>
+
+      <div class="dist-title ouro">Congregação</div>
+      <div class="field-row cols3">
+        <div class="field">
+          <label>45% p/ Dirigente Cong.</label>
+          <input type="text" id="fr_45" class="distribuicao-calc" readonly>
+        </div>
+        <div class="field">
+          <label>10% Díz/Díz – Templo Central</label>
+          <input type="text" id="fr_10cong" class="distribuicao-calc" readonly>
+        </div>
+        <div class="field">
+          <label>Recolhido p/ Dirigente Cong.</label>
+          <input type="text" id="fr_total_cong" class="total-calc" readonly>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="salvarRascunho('folha')">💾 Salvar Rascunho</button>
+    <button class="btn btn-danger" onclick="limparFolha()">🗑 Limpar</button>
+  </div>
+</div>
+
+<!-- ==================== ABA RASCUNHOS ==================== -->
+<div class="panel" id="panel-rascunhos">
+  <div class="card">
+    <div class="card-header">💾 Rascunhos Salvos</div>
+    <div class="card-body">
+      <div id="rascunhosList">
+        <p style="color:var(--muted);font-size:13px;text-align:center;padding:24px 0">Nenhum rascunho salvo ainda.<br>Preencha os dados e clique em "Salvar Rascunho".</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app-body -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== STATE =====
+let semanasData = [criarSemana(1)];
+let semanaAtiva = 0;
+
+function criarSemana(num) {
+  return {
+    num,
+    inicio: '', fim: '', mes: '',
+    ofertas: { Dom:'',Seg:'',Ter:'',Qua:'',Qui:'',Sex:'',Sab:'' },
+    cedulas: { Dom:'',Seg:'',Ter:'',Qua:'',Qui:'',Sex:'',Sab:'' },
+    moedas:  { Dom:'',Seg:'',Ter:'',Qua:'',Qui:'',Sex:'',Sab:'' },
+    datas:   { Dom:'',Seg:'',Ter:'',Qua:'',Qui:'',Sex:'',Sab:'' },
+    dizimos: [{ recibo:'', data:'', nome:'', valor:'' }],
+    obs: ''
+  };
+}
+
+const DIAS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'];
+const DIAS_FULL = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+
+// ===== TABS =====
+function showTab(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  const idx = ['semanal','fechamento','folha','rascunhos'].indexOf(tab);
+  if (idx >= 0) document.querySelectorAll('.tab')[idx].classList.add('active');
+  if (tab === 'rascunhos') renderRascunhos();
+}
+
+// ===== HEADER SYNC =====
+function syncHeader() {
+  const c = document.getElementById('cong_nome').value || '—';
+  const m = document.getElementById('cong_mes').value || '—';
+  const a = document.getElementById('cong_ano').value || '';
+  document.getElementById('headerCong').textContent = c;
+  document.getElementById('headerMes').textContent = m + (a ? ' / ' + a : '');
+}
+
+// ===== SEMANAS =====
+function addSemana() {
+  salvarSemanaAtual();
+  const n = semanasData.length + 1;
+  semanasData.push(criarSemana(n));
+  semanaAtiva = semanasData.length - 1;
+  renderSemanas();
+}
+
+function excluirSemana() {
+  if (semanasData.length <= 1) { toast('Deve haver ao menos uma semana.'); return; }
+  if (!confirm('Excluir a Semana ' + semanasData[semanaAtiva].num + '?')) return;
+  semanasData.splice(semanaAtiva, 1);
+  // renumerar
+  semanasData.forEach((s, i) => s.num = i + 1);
+  semanaAtiva = Math.max(0, semanaAtiva - 1);
+  renderSemanas();
+  calcResumoMensal();
+  toast('Semana excluída.');
+}
+
+function renderSemanas() {
+  const nav = document.getElementById('semanasNav');
+  nav.innerHTML = semanasData.map((s, i) =>
+    `<button class="semana-btn ${i === semanaAtiva ? 'active' : ''}" onclick="mudarSemana(${i})">Semana ${s.num}</button>`
+  ).join('') + `<button class="semana-btn" style="margin-left:auto;color:var(--erro);border-color:#ef9a9a" onclick="excluirSemana()">🗑 Excluir Semana</button>`;
+  renderSemanaCard();
+}
+
+function mudarSemana(i) {
+  salvarSemanaAtual();
+  semanaAtiva = i;
+  renderSemanas();
+}
+
+function salvarSemanaAtual() {
+  const s = semanasData[semanaAtiva];
+  s.inicio = val('s_inicio'); s.fim = val('s_fim'); s.mes = val('s_mes');
+  s.obs = val('s_obs');
+  DIAS.forEach(d => {
+    s.datas[d]   = val('s_data_' + d);
+    s.cedulas[d] = val('s_ced_' + d);
+    s.moedas[d]  = val('s_moe_' + d);
+    s.ofertas[d] = val('s_of_' + d);
+  });
+  // dízimos
+  const rows = document.querySelectorAll('.dizimo-row');
+  s.dizimos = Array.from(rows).map(r => ({
+    recibo: r.querySelector('[data-k="recibo"]').value,
+    data:   r.querySelector('[data-k="data"]').value,
+    nome:   r.querySelector('[data-k="nome"]').value,
+    valor:  r.querySelector('[data-k="valor"]').value,
+  }));
+}
+
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+function renderSemanaCard() {
+  const s = semanasData[semanaAtiva];
+  const dizimosRows = s.dizimos.map((d, i) => `
+    <tr class="dizimo-row">
+      <td><input data-k="recibo" value="${d.recibo}" placeholder="#"></td>
+      <td><input data-k="data" type="date" value="${d.data}"></td>
+      <td><input data-k="nome" value="${d.nome}" placeholder="Nome do dizimista"></td>
+      <td><input data-k="valor" type="number" min="0" step="0.01" class="money" value="${d.valor}" placeholder="0,00" oninput="calcSemana()"></td>
+      <td style="width:32px"><button class="remove-row" onclick="removeDizimo(${i})">×</button></td>
+    </tr>`).join('');
+
+  document.getElementById('semanaCard').innerHTML = `
+    <div class="card">
+      <div class="card-header">📋 Semana ${s.num}</div>
+      <div class="card-body">
+        <div class="field-row cols3" style="margin-bottom:16px">
+          <div class="field"><label>Data Início</label><input type="date" id="s_inicio" value="${s.inicio}"></div>
+          <div class="field"><label>Data Fim</label><input type="date" id="s_fim" value="${s.fim}"></div>
+          <div class="field"><label>Mês</label><input type="text" id="s_mes" value="${s.mes}" placeholder="Ex: Março"></div>
+        </div>
+
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px">Ofertas por Dia</p>
+        <table class="data-table" style="margin-bottom:16px">
+          <thead><tr><th>Dia</th><th>Data</th><th>Cédulas (R$)</th><th>Moedas (R$)</th><th>Total (R$)</th></tr></thead>
+          <tbody>
+            ${DIAS.map((d,i) => `<tr>
+              <td style="font-weight:600;font-size:12px">${DIAS_FULL[i]}</td>
+              <td><input type="number" id="s_data_${d}" value="${s.datas[d]}" min="1" max="31" placeholder="DD" style="width:52px;text-align:center"></td>
+              <td><input type="number" id="s_ced_${d}" min="0" step="0.01" class="money" value="${s.cedulas[d]}" placeholder="0,00" oninput="calcSemana()"></td>
+              <td><input type="number" id="s_moe_${d}" min="0" step="0.01" class="money" value="${s.moedas[d]}" placeholder="0,00" oninput="calcSemana()"></td>
+              <td><input type="text" id="s_of_${d}" class="money total-calc" readonly value="${s.ofertas[d] ? parseFloat(s.ofertas[d]).toFixed(2) : ''}"></td>
+            </tr>`).join('')}
+            <tr class="total-row">
+              <td colspan="4" style="text-align:right;font-size:12px">TOTAL OFERTAS DA SEMANA</td>
+              <td><input type="text" id="s_total_ofertas" class="total-calc" readonly></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px">Dízimos</p>
+        <table class="data-table" style="margin-bottom:8px">
+          <thead><tr><th>Recibo</th><th>Data</th><th>Nome</th><th>Valor (R$)</th><th></th></tr></thead>
+          <tbody id="dizimosBody">${dizimosRows}</tbody>
+          <tfoot><tr class="total-row">
+            <td colspan="3" style="text-align:right;font-size:12px">TOTAL DÍZIMOS</td>
+            <td><input type="text" id="s_total_dizimos" class="total-calc" readonly></td>
+            <td></td>
+          </tr></tfoot>
+        </table>
+        <button class="add-row-btn" onclick="addDizimo()">+ Adicionar Dizimista</button>
+
+        <div class="field-row cols3" style="margin-top:16px">
+          <div class="field"><label>Entradas Ofertas</label><input type="text" id="s_res_ofertas" class="total-calc" readonly></div>
+          <div class="field"><label>Entradas Dízimos</label><input type="text" id="s_res_dizimos" class="total-calc" readonly></div>
+          <div class="field"><label>Total da Semana</label><input type="text" id="s_res_total" class="total-calc" readonly></div>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <label>Observações</label>
+          <input type="text" id="s_obs" value="${s.obs}" placeholder="Anotações diversas...">
+        </div>
+      </div>
+    </div>`;
+  calcSemana();
+}
+
+function addDizimo() {
+  salvarSemanaAtual();
+  semanasData[semanaAtiva].dizimos.push({ recibo:'', data:'', nome:'', valor:'' });
+  renderSemanaCard();
+}
+
+function removeDizimo(i) {
+  if (semanasData[semanaAtiva].dizimos.length <= 1) return;
+  salvarSemanaAtual();
+  semanasData[semanaAtiva].dizimos.splice(i, 1);
+  renderSemanaCard();
+}
+
+function calcSemana() {
+  let totalOfertasSemana = 0;
+  DIAS.forEach(d => {
+    const ced = parseFloat(document.getElementById('s_ced_' + d)?.value) || 0;
+    const moe = parseFloat(document.getElementById('s_moe_' + d)?.value) || 0;
+    const tot = ced + moe;
+    const el = document.getElementById('s_of_' + d);
+    if (el) {
+      el.value = tot > 0 ? tot.toFixed(2) : '';  // guarda valor numérico puro
+      el.dataset.raw = tot;                        // guarda valor bruto também
+    }
+    totalOfertasSemana += tot;
+  });
+  setVal('s_total_ofertas', fmt(totalOfertasSemana));
+
+  let totalDizimos = 0;
+  document.querySelectorAll('.dizimo-row [data-k="valor"]').forEach(el => {
+    totalDizimos += parseFloat(el.value) || 0;
+  });
+  setVal('s_total_dizimos', fmt(totalDizimos));
+
+  setVal('s_res_ofertas', fmt(totalOfertasSemana));
+  setVal('s_res_dizimos', fmt(totalDizimos));
+  setVal('s_res_total', fmt(totalOfertasSemana + totalDizimos));
+
+  calcResumoMensal();
+}
+
+function calcResumoMensal() {
+  // lê dados ao vivo da semana ativa antes de somar
+  const sAtiva = semanasData[semanaAtiva];
+  DIAS.forEach(d => {
+    sAtiva.cedulas[d] = document.getElementById('s_ced_' + d)?.value || sAtiva.cedulas[d];
+    sAtiva.moedas[d]  = document.getElementById('s_moe_' + d)?.value || sAtiva.moedas[d];
+  });
+  // soma todas as semanas
+  let totOfertas = 0, totDizimos = 0;
+  semanasData.forEach(s => {
+    DIAS.forEach(d => {
+      totOfertas += (parseFloat(s.cedulas[d]) || 0) + (parseFloat(s.moedas[d]) || 0);
+    });
+    s.dizimos.forEach(diz => { totDizimos += parseFloat(diz.valor) || 0; });
+  });
+  // dízimos ao vivo da semana ativa
+  document.querySelectorAll('.dizimo-row [data-k="valor"]').forEach(el => {
+    totDizimos += parseFloat(el.value) || 0;
+  });
+  // desconta os já salvos da semana ativa para evitar dupla contagem
+  sAtiva.dizimos.forEach(diz => { totDizimos -= parseFloat(diz.valor) || 0; });
+  setVal('resumo_ofertas', fmt(totOfertas));
+  setVal('resumo_dizimos', fmt(totDizimos));
+  setVal('resumo_total', fmt(totOfertas + totDizimos));
+}
+
+function setVal(id, v) {
+  const el = document.getElementById(id);
+  if (el) el.value = v;
+}
+
+// ===== FECHAMENTO =====
+function calcFechamento() {
+  const diz = parseFloat(document.getElementById('fech_dizimos').value) || 0;
+  const of  = parseFloat(document.getElementById('fech_ofertas').value) || 0;
+  const entrada = diz + of;
+  setVal('fech_total_entrada', fmt(entrada));
+
+  let saidas = 0;
+  document.querySelectorAll('[data-desp]').forEach(el => { saidas += parseFloat(el.value) || 0; });
+  document.getElementById('fech_total_saidas').textContent = 'R$ ' + fmt(saidas);
+
+  const saldo = entrada - saidas;
+  document.getElementById('fech_fl_entrada').textContent = 'R$ ' + fmt(entrada);
+  document.getElementById('fech_fl_saida').textContent   = 'R$ ' + fmt(saidas);
+  document.getElementById('fech_saldo').textContent      = 'R$ ' + fmt(saldo);
+}
+
+function importarDoSemanal() {
+  salvarSemanaAtual();
+  let totOfertas = 0, totDizimos = 0;
+  semanasData.forEach(s => {
+    DIAS.forEach(d => {
+      totOfertas += (parseFloat(s.cedulas[d]) || 0) + (parseFloat(s.moedas[d]) || 0);
+    });
+    s.dizimos.forEach(diz => { totDizimos += parseFloat(diz.valor) || 0; });
+  });
+  document.getElementById('fech_dizimos').value = totDizimos.toFixed(2);
+  document.getElementById('fech_ofertas').value = totOfertas.toFixed(2);
+  calcFechamento();
+  toast('Totais importados do Relatório Semanal!');
+}
+
+function transferirParaFolha() {
+  // busca valores brutos dos campos numéricos, não do campo formatado
+  const diz = parseFloat(document.getElementById('fech_dizimos').value) || 0;
+  const of  = parseFloat(document.getElementById('fech_ofertas').value) || 0;
+  const entrada = diz + of;
+  let saidas = 0;
+  document.querySelectorAll('[data-desp]').forEach(el => { saidas += parseFloat(el.value) || 0; });
+  document.getElementById('fr_entrada').value = entrada.toFixed(2);
+  document.getElementById('fr_saida').value   = saidas.toFixed(2);
+  calcFolha();
+  showTab('folha');
+  toast('Dados transferidos para a Folha Rosto!');
+}
+
+// ===== FOLHA ROSTO =====
+function calcFolha() {
+  const entrada = parseFloat(document.getElementById('fr_entrada').value) || 0;
+  const saida   = parseFloat(document.getElementById('fr_saida').value)   || 0;
+  const saldo   = entrada - saida;
+  setVal('fr_saldo', fmt(saldo));
+
+  // atualiza saldo líquido automaticamente
+  const slEl = document.getElementById('fr_saldo_liq');
+  slEl.value = saldo > 0 ? saldo.toFixed(2) : '';
+  calcDistribuicao();
+}
+
+function calcDistribuicao() {
+  const base = parseFloat(document.getElementById('fr_saldo_liq').value) || 0;
+  const v55   = base * 0.55;
+  const v10tc = base * 0.10;
+  const v45   = base * 0.45;
+  const v10cg = base * 0.10;
+  setVal('fr_55',        fmt(v55));
+  setVal('fr_10tc',      fmt(v10tc));
+  setVal('fr_total_tc',  fmt(v55 + v10tc));
+  setVal('fr_45',        fmt(v45));
+  setVal('fr_10cong',    fmt(v10cg));
+  setVal('fr_total_cong',fmt(v45 - v10cg));
+}
+
+// ===== LIMPEZA =====
+function limparSemanal() {
+  if (!confirm('Limpar todos os dados semanais?')) return;
+  semanasData = [criarSemana(1)]; semanaAtiva = 0;
+  renderSemanas();
+  calcResumoMensal();
+  toast('Dados semanais limpos.');
+}
+function limparFechamento() {
+  if (!confirm('Limpar fechamento?')) return;
+  // limpa todos os inputs editáveis do fechamento
+  document.querySelectorAll('#panel-fechamento input:not([readonly])').forEach(el => el.value = '');
+  // limpa também o campo texto de total
+  setVal('fech_total_entrada', '');
+  document.getElementById('fech_total_saidas').textContent = 'R$ 0,00';
+  document.getElementById('fech_fl_entrada').textContent = 'R$ 0,00';
+  document.getElementById('fech_fl_saida').textContent   = 'R$ 0,00';
+  document.getElementById('fech_saldo').textContent      = 'R$ 0,00';
+  toast('Fechamento limpo.');
+}
+function limparFolha() {
+  if (!confirm('Limpar folha rosto?')) return;
+  ['fr_entrada','fr_saida','fr_saldo_liq'].forEach(id => document.getElementById(id).value = '');
+  // limpa todos os campos calculados
+  ['fr_saldo','fr_55','fr_10tc','fr_total_tc','fr_45','fr_10cong','fr_total_cong'].forEach(id => setVal(id, ''));
+  toast('Folha rosto limpa.');
+}
+
+// ===== RASCUNHOS =====
+function getRascunhos() {
+  try { return JSON.parse(localStorage.getItem('rascunhos') || '[]'); } catch { return []; }
+}
+function setRascunhos(r) { localStorage.setItem('rascunhos', JSON.stringify(r)); }
+
+function salvarRascunho(tipo) {
+  salvarSemanaAtual();
+  const mes   = document.getElementById('cong_mes').value || '—';
+  const ano   = document.getElementById('cong_ano').value || '';
+  const cong  = document.getElementById('cong_nome').value || '—';
+  const ts    = new Date().toLocaleString('pt-BR');
+
+  let dados = {};
+  if (tipo === 'semanal') {
+    dados = { semanas: JSON.parse(JSON.stringify(semanasData)) };
+  } else if (tipo === 'fechamento') {
+    dados = {
+      dizimos: document.getElementById('fech_dizimos').value,
+      ofertas: document.getElementById('fech_ofertas').value,
+      despesas: {}
+    };
+    document.querySelectorAll('[data-desp]').forEach(el => { dados.despesas[el.dataset.desp] = el.value; });
+  } else if (tipo === 'folha') {
+    dados = {
+      entrada: document.getElementById('fr_entrada').value,
+      saida:   document.getElementById('fr_saida').value,
+      saldo_liq: document.getElementById('fr_saldo_liq').value
+    };
+  }
+
+  const rascunhos = getRascunhos();
+  rascunhos.unshift({ id: Date.now(), tipo, cong, mes, ano, ts, dados });
+  if (rascunhos.length > 30) rascunhos.pop();
+  setRascunhos(rascunhos);
+  toast('Rascunho salvo com sucesso!');
+}
+
+function renderRascunhos() {
+  const r = getRascunhos();
+  const el = document.getElementById('rascunhosList');
+  if (!r.length) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:24px 0">Nenhum rascunho salvo ainda.</p>';
+    return;
+  }
+  const tipoLabel = { semanal: '📋 Relatório Semanal', fechamento: '📊 Fechamento RFG', folha: '📄 Folha Rosto' };
+  el.innerHTML = '<div class="rascunhos-list">' + r.map(item => `
+    <div class="rascunho-item">
+      <div class="rascunho-info">
+        <div class="rascunho-titulo">${tipoLabel[item.tipo] || item.tipo} — ${item.cong}</div>
+        <div class="rascunho-sub">${item.mes} ${item.ano} · Salvo em ${item.ts}</div>
+      </div>
+      <div class="rascunho-actions">
+        <button class="btn btn-primary" style="font-size:11px;padding:6px 12px" onclick="carregarRascunho(${item.id})">Carregar</button>
+        <button class="btn btn-danger" style="font-size:11px;padding:6px 10px" onclick="excluirRascunho(${item.id})">✕</button>
+      </div>
+    </div>`).join('') + '</div>';
+}
+
+function carregarRascunho(id) {
+  const r = getRascunhos().find(x => x.id === id);
+  if (!r) return;
+  if (r.cong !== '—') document.getElementById('cong_nome').value = r.cong;
+  if (r.mes  !== '—') document.getElementById('cong_mes').value  = r.mes;
+  if (r.ano)           document.getElementById('cong_ano').value  = r.ano;
+  syncHeader();
+
+  if (r.tipo === 'semanal') {
+    semanasData = r.dados.semanas;
+    semanaAtiva = 0;
+    renderSemanas();
+    showTabDirect('semanal');
+  } else if (r.tipo === 'fechamento') {
+    document.getElementById('fech_dizimos').value = r.dados.dizimos || '';
+    document.getElementById('fech_ofertas').value = r.dados.ofertas || '';
+    Object.entries(r.dados.despesas || {}).forEach(([k, v]) => {
+      const el = document.querySelector(`[data-desp="${k}"]`);
+      if (el) el.value = v;
+    });
+    calcFechamento();
+    showTabDirect('fechamento');
+  } else if (r.tipo === 'folha') {
+    document.getElementById('fr_entrada').value   = r.dados.entrada || '';
+    document.getElementById('fr_saida').value     = r.dados.saida || '';
+    document.getElementById('fr_saldo_liq').value = r.dados.saldo_liq || '';
+    calcFolha();
+    showTabDirect('folha');
+  }
+  toast('Rascunho carregado!');
+}
+
+function showTabDirect(tab) { showTab(tab); }
+
+function excluirRascunho(id) {
+  if (!confirm('Excluir este rascunho?')) return;
+  setRascunhos(getRascunhos().filter(x => x.id !== id));
+  renderRascunhos();
+}
+
+// ===== UTILS =====
+function fmt(v) {
+  return v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// ===== INIT =====
+renderSemanas();
+syncHeader();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
